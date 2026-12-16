@@ -358,11 +358,11 @@ grub-mkconfig -o /boot/grub/grub.cfg
 
 通常环境变量会存储在 /boot/grub/grubenv 中，这与启动项记忆等实用功能相关，但 Btrfs 文件系统的特殊性导致了写入异常。从 GRUB 2.14 版本开始，可以初始化 Btrfs Header 中的部分区域用于 grubenv 相关功能。
 ```bash
-grub-editenv - set ok=1
+grub-editenv - create
 ```
 - grub-editenv 编辑 grubenv
 - 短横杠代表 /boot/grub/grubenv 
-- set ok=1 这里随意写了点东西初始化环境快
+- create 创建并初始化环境块   
 
 可以使用如下命令验证
 ```bash
@@ -371,7 +371,10 @@ grub-editenv - list
 应该会看到类似下面这样的输出
 ```bash
 env_block=512+1
-ok=1
+```
+若开启了```GRUB_SAVEDEFAULT=true```和```GRUB_DEFAULT=saved```，请重新生成配置文件：
+```bash
+grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 ### ZRAM
