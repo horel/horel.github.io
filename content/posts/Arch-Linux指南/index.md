@@ -209,7 +209,7 @@ pacstrap /mnt \
   grub efibootmgr os-prober \
   networkmanager bluez openssh sudo \
   gcc gdb clang llvm cmake nodejs pnpm python pyright uv \
-  zsh zsh-completions bash-completion exa zoxide \
+  zsh zsh-completions bash-completion eza zoxide \
   git git-delta wget fastfetch run-parts \
   vim neovim python-neovim xsel lua lua-language-server luarocks tree-sitter-cli \
   nvidia-open-dkms nvidia-utils libva-nvidia-driver \
